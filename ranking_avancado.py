@@ -115,7 +115,19 @@ if uploaded_files:
                 "Certificações": score_certificacoes(text),
                 "Aderência Cultural": score_aderencia(text)
             }
-            total = calculate_total({k.lower().replace(" ","_"): v for k,v in scores.items()}, weights)
+            # Mapear chaves do scores para o formato do dicionário de pesos
+            scores_mapped = {
+                "formacao": scores["Formação"],
+                "experiencia": scores["Experiência"],
+                "conhecimento": scores["Conhecimento Técnico"],
+                "soft_skills": scores["Soft Skills"],
+                "idiomas": scores["Idiomas"],
+                "certificacoes": scores["Certificações"],
+                "aderencia": scores["Aderência Cultural"]
+            }
+
+            total = calculate_total(scores_mapped, weights)
+
             results.append({"Nome": file.name, **scores, "Total": total})
         except Exception as e:
             st.error(f"Erro ao processar {file.name}: {e}")
